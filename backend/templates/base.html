@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAG Knowledge Base</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h2 class="logo">RAG System</h2>
+            <a href="/documents/">Documents</a>
+            <div class="nav-link">
+                {% if user.is_authenticated %}
+                    <a href="/users/dashboard/">Dashboard</a>
+                    <a href="/users/logout/">Logout</a>
+                {% else %}
+                    <a href="/users/login/">Login</a>
+                    <a href="/users/register/">Register</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-container">
+        {% block content %}
+        
+        {% endblock %}
+
+    </div>
+    
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
