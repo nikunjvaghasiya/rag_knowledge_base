@@ -25,3 +25,15 @@ def document_upload_view(request):
         form = DocumentUploadForm()
 
     return render(request, "documents/document_upload.html", {"form": form})
+
+
+@login_required
+def document_delete_view(request, pk):
+    document = Document.objects.get(pk=pk, user=request.user)
+
+    if request.method == "POST":
+        document.delete()
+        return redirect("documents:list")
+
+    return render(request, "documents/document_confirm_delete.html", {"document": document})
+
